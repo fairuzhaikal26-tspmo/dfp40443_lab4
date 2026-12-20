@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $errors[] = 'Isi nama (tidak melebihi 50 aksara).';
     }
     if ($email === false){
-        $errors[] = 'Isi email';
+        $errors[] = 'Isi e-mel';
     }
     if(!is_int($rating)){
         $errors[] = 'Beri penilaian dari 1 hingga 5.';
@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <form method="post">         
                     <input type="hidden" name="token" value="<?= csrfToken() ?>">         
                     <p>Nama: <input name="name" value="<?= escape($name) ?>"></p>
-                    <p>Email: <input name="email" value="<?= escape($rawEmail) ?>"></p>         
+                    <p>E-mel: <input name="email" value="<?= escape($rawEmail) ?>"></p>         
                     <p>Penilaian (1-5):      
                         <input name="rating" value="<?= escape((string) $rating) ?>">
                     </p>         
