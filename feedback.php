@@ -4,6 +4,8 @@ require_once __DIR__ . '/security.php';
 $errors = [];
 $success = false;
 $name = trim((string) filter_input(INPUT_POST, 'name'));
+$rawEmail = trim($_POST['email'] ?? '');
+$email = filter_var($rawEmail, FILTER_VALIDATE_EMAIL);
 $rating = filter_input(INPUT_POST, 'rating', FILTER_VALIDATE_INT, 
             ['options' => ['min_range' => 1, 'max_range' => 5],
 ]);
@@ -13,12 +15,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         http_response_code(403);
         exit('Permintaan tidak sah.');
     }
-    if ($name === '' || ab_strlen($name) > 50){
+    if ($name === '' || mb_strlen($name) > 50){
         $errors[] = 'Isi nama (tidak melebihi 50 aksara).';
     }
-    if(!is_int($rating))[
+    if ($email === false){
+        $errors[] = 'Isi email';
+    }
+    if(!is_int($rating)){
         $errors[] = 'Beri penilaian dari 1 hingga 5.';
-    ]
+    }
     if (!isCorrectCaptcha(trim((string) filter_input(INPUT_POST, 'captcha')))){
         $errors[] = 'Jawapan CAPTCHA salah.';
     }
@@ -45,7 +50,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <?php endforeach; ?>     
                 <form method="post">         
                     <input type="hidden" name="token" value="<?= csrfToken() ?>">         
-                    <p>Nama: <input name="name" value="<?= escape($name) ?>"></p>         
+                    <p>Nama: <input name="name" value="<?= escape($name) ?>"></p>
+                    <p>Email: <input name="email" value="<?= escape($rawEmail) ?>"></p>         
                     <p>Penilaian (1-5):      
                         <input name="rating" value="<?= escape((string) $rating) ?>">
                     </p>         
