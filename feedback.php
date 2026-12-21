@@ -5,7 +5,7 @@ $errors = [];
 $success = false;
 $name = trim((string) filter_input(INPUT_POST, 'name'));
 $rawEmail = trim($_POST['email'] ?? '');
-$email = filter_var($rawEmail, FILTER_VALIDATE_EMAIL);
+$filteredEmail = filter_var($rawEmail, FILTER_VALIDATE_EMAIL);
 $rating = filter_input(INPUT_POST, 'rating', FILTER_VALIDATE_INT, 
             ['options' => ['min_range' => 1, 'max_range' => 5],
 ]);
@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if ($name === '' || mb_strlen($name) > 50){
         $errors[] = 'Isi nama (tidak melebihi 50 aksara).';
     }
-    if ($email === false){
+    if ($filteredEmail === false){
         $errors[] = 'Isi e-mel';
     }
     if(!is_int($rating)){
